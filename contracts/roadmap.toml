@@ -1,0 +1,239 @@
+schema_version = 1
+ledger_kind = "target-plan"
+status_authority = "separate-reviewed-evidence-records"
+requires_semantics = "source-contract-and-applicable-safety-prerequisites"
+release_target = "v1.0"
+qualification_namespace = "LAB-Q"
+complete_release_stage = "L20"
+no_automatic_support_promotion = true
+
+[[stage]]
+id = "L00"
+title = "Foundation and ownership"
+milestone = "v0.0"
+requires = []
+qualification_families = ["LAB-Q01", "LAB-Q15"]
+scope = "Review target scope, boundaries, licenses, threat model, qualification and phased ownership."
+deliverables = ["Architecture and context views; integration boundary and public/private separation", "Proposed ADR, engineering rules, profile/qualification plan and machine-checked dependency ledger"]
+exit_criteria = ["Independent reviewer and owner confirm responsibility boundaries, invariant/readiness target registry, real safety and coverage. Internal review and design checks alone do not establish acceptance.", "Documentation checker passes; owner accepts scope; no runtime or production claim."]
+real_prerequisites = "Design review only; no actual device or infrastructure activation."
+
+[[stage]]
+id = "L01"
+title = "Bounded protocol and qualification plan"
+milestone = "v0.1"
+requires = ["L00"]
+qualification_families = ["LAB-Q01", "LAB-Q04"]
+scope = "Establish stable lab IDs, versioned request/profile/finite case plan, capabilities, observation/effect schemas and errors."
+deliverables = ["First Rust protocol/domain package, schema/version/encoding ADR and golden vectors", "Admission-safe canonical plan compilation, immutable candidate/profile references and explicit limits"]
+exit_criteria = ["Deterministic encode/decode and ordering across supported versions; reject malformed/oversized data, cycles, unknown required fields, substitutions and time overflow.", "Plan has no executable authority; test source, case, resource identity and idempotency binding; independent review."]
+real_prerequisites = "Local deterministic tests, schema/property/fuzz and cross-language golden verification."
+
+[[stage]]
+id = "L02"
+title = "Durable run state and recovery"
+milestone = "v0.1"
+requires = ["L01"]
+qualification_families = ["LAB-Q02", "LAB-Q04"]
+scope = "Implement local controller lifecycle and transactional run/attempt/operation/inbox/outbox state with failure-safe reconciliation."
+deliverables = ["Reviewed persistence ADR, local database migrations, append-only outcomes and bounded journal", "Orthogonal run/fixture state, cancellation, durable prepare, idempotent transport and unknown outcome quarantine; separate recovery obligations after attempt closure"]
+exit_criteria = ["Model-based state machine and crash injection at every reviewed transition; atomic recovery or explicit quarantine, no lost committed receipts.", "Real process kill, ENOSPC, corrupt/torn db or receipt, restore and replay tests; no empty-history fallback."]
+real_prerequisites = "Local dedicated bounded storage; actual subprocess interruption and storage fault test."
+
+[[stage]]
+id = "L03"
+title = "Fixture inventory, topology and allocator"
+milestone = "v0.1"
+requires = ["L01", "L02"]
+qualification_families = ["LAB-Q03", "LAB-Q04", "LAB-Q14"]
+scope = "Own lab-specific capability matching, identity/generation, dependency groups, quotas, fair priority, reservations and fenced leases."
+deliverables = ["Fixture registry and per-operation observed capability grades; bounded alias-aware topology conflict closure and shared-capacity accounting", "Deterministic scheduling, transactional multi-resource allocation, stale-epoch refusal, maintenance/drain/quarantine"]
+exit_criteria = ["Concurrent reservation and policy tests prove no overlapping exclusive assignment; all shared ports/power groups counted.", "Reject stale/generation/expiry/overflow, drain/timeout/unknown ownership; no weaker fixture fallback; bounded stress with fair tie-break."]
+real_prerequisites = "Synthetic/model tests then actual isolated fixture/gateway enforcement at L04 and L10; no physical claim from synthetic inventory."
+
+[[stage]]
+id = "L04"
+title = "Enrollment, isolation and effect gateway"
+milestone = "v0.1"
+requires = ["L02", "L03"]
+qualification_families = ["LAB-Q03", "LAB-Q04", "LAB-Q13"]
+scope = "Establish authenticated local/site authority, worker isolation, exact grant and last-boundary effect enforcement."
+deliverables = ["Enrollment/key rotation/revocation, scoped operation policy and authenticated transport", "Isolated runner, bounded adapter ports, one-use grants, fenced broker with durable last-boundary operation deduplication, independent recovery channel and safe cancellation"]
+exit_criteria = ["Real separate processes/worker: stale grant, expired lease, forbidden namespace/effect, wrong fixture and replay denied at final boundary.", "Actual resource exhaustion, hostile payload and network/host escape attempts; loss of connection stops hazardous effects, safe recovery only; deny raw host shell."]
+real_prerequisites = "Isolated VM/worker and separate gateway/control fault harness; no untrusted public PR on privileged persistent runner."
+
+[[stage]]
+id = "L05"
+title = "Immutable artifacts and virtual provisioning"
+milestone = "v0.1"
+requires = ["L01", "L04"]
+qualification_families = ["LAB-Q05", "LAB-Q07", "LAB-Q14"]
+scope = "Stage digest-pinned candidate/image inputs, verify actual installed bytes, preserve build/runner ownership and provision disposable virtual targets."
+deliverables = ["Artifact local backend/cache interface, private run scratch, clean image/overlay and verified reset", "QEMU/KVM adapter or reuse qualified product launcher; verified runtime/guest/resource inventory"]
+exit_criteria = ["Actual VM provision/boot/case/reset with independent installed identity; reject wrong image/binary/source/cache/volume and lack of required KVM.", "Bounded staged artifact parsers, lost/corrupt/out-of-space transfer, reset verification and safe cache eviction."]
+real_prerequisites = "Verified real virtualization host; select pinned tooling and usable KVM for profiles requiring it."
+
+[[stage]]
+id = "L06"
+title = "Evidence acquisition, custody and independent verifier"
+milestone = "v0.1"
+requires = ["L01", "L02", "L04"]
+qualification_families = ["LAB-Q06", "LAB-Q04", "LAB-Q13"]
+scope = "Bind immutable acquisition receipts, source/attempt/fixture/observer and closed artifact inventory; separately run approved consumer verifiers."
+deliverables = ["Bounded private capture/staging/export interface, streaming digest and immutable manifest, readback", "Independent validator/oracle runner, provenance vs semantic result separation, aggregate components, namespace-scoped retention/GC, staged/committed recovery and failure disposition"]
+exit_criteria = ["Reproduce approved independent verifier on same retained bytes; reject missing/stale/corrupt/extra/symlinked artifacts, malicious archives/media, producer-only pass and contradictory evidence.", "Separate credential-free admission from uploader; access/retention/GC and failure/restore verified; no product support write path."]
+real_prerequisites = "Real isolated producer/verifier processes, actual file/inventory faults and private storage; no consumer verdict without actual oracle."
+
+[[stage]]
+id = "L07"
+title = "Automated virtual reference and Linura A adapter"
+milestone = "v0.1"
+requires = ["L03", "L05", "L06"]
+qualification_families = ["LAB-Q07", "LAB-Q11"]
+scope = "Complete first local automated run end to end; preserve existing exact-source Linura Level A runner and gates."
+deliverables = ["Generic standalone VM profile + independent oracle; consumer adapter calls existing reviewed Linura A runner", "Source-bound end-to-end receipt, failure/timeout cases, exact guest identity and capture, safely verified disposal"]
+exit_criteria = ["Actual generic VM success and fault cases from submission through safe reset/evidence replay.", "Standalone automated VM capability and linura-a target are separate. For linura-a actual exact-head complete applicable matrix and unchanged consumer binding required; missing consumer prerequisites block that target, not generic Lab development."]
+real_prerequisites = "Real VM host/guest, qualified source/substrate and consumer runner/verifier; generic fixture can establish standalone infrastructure."
+
+[[stage]]
+id = "L08"
+title = "Authenticated CLI, CI and operator access"
+milestone = "v0.2"
+requires = ["L04", "L06", "L07"]
+qualification_families = ["LAB-Q04", "LAB-Q06", "LAB-Q13"]
+scope = "Expose bounded submissions, status/cancel, diagnostic queue reasons, artifact references and protected dispatch."
+deliverables = ["Versioned API/CLI, read-only doctor and inventory, optional CI adapter, human approval/session broker baseline", "Source-pinned workflow admission, immutable attempt-bound result/status projection, resource-efficient routing"]
+exit_criteria = ["End-to-end authenticated submit/cancel/status and artifact access; unauthorized, fork/untrusted, stale or forged source denied.", "Protected CI actual run and exact source, correct blocked/fail projection, separate Lab vs product checks, no CI credentials on target; safe cancellation under fault."]
+real_prerequisites = "Real isolated trusted runner and CI/CLI path; external CI optional."
+
+[[stage]]
+id = "L09"
+title = "Interactive virtual testing and Linura B adapter"
+milestone = "v0.2"
+requires = ["L05", "L06", "L07", "L08"]
+qualification_families = ["LAB-Q08", "LAB-Q11", "LAB-Q04"]
+scope = "Provide interactive session, input/display/accessibility observations, independently recovered human checkpoints and B integration."
+deliverables = ["Remote console with scoped sessions, input automation and recording, semantic/visual checks and original timing", "Existing A/B substrate/runner integration, human approval, protected input suppression and separate recovery/verifier"]
+exit_criteria = ["Actual interactive VM and graphical/input/accessibility/denied/expiry/lost-console test; operator and independent verifier/recovery route real where required.", "Standalone interactive capability and linura-b target separate. Actual B exact-source full applicable interactive/negative matrix, runner/oracle and real operator required for linura-b; missing prerequisites block that target, not generic capability."]
+real_prerequisites = "Real KVM host for Linura B, qualified profile, named authenticated operator and separate verifier/recovery. No synthetic credential replay."
+
+[[stage]]
+id = "L10"
+title = "Maintained physical fixture and out-of-band control"
+milestone = "v0.3"
+requires = ["L03", "L04", "L06"]
+qualification_families = ["LAB-Q09", "LAB-Q03", "LAB-Q04"]
+scope = "Enroll actual dedicated physical fixture, independently verify class/topology and external safe control/readback."
+deliverables = ["Site-local actuator controls for console/power/reset/boot; independent failure domains/recovery, calibration, commissioning and health inventory", "Root-owned fixture/consumer identity checks as applicable; power/network failure safe state, interlocks and quarantine"]
+exit_criteria = ["Actual physicality corroborated by equipment enrollment + independent probe; no VM, generic cloud bare-metal or self-label substitution.", "Real low-risk control, power/reset/readback and recovery demo, stop/interlock/lease loss with independent state. Failed sensor, unsafe shared group, expired calibration or ambiguous ownership quarantines."]
+real_prerequisites = "Dedicated workstation + independently powered controller, correctly rated equipment and verified installation; specific owner approval for hazardous test."
+
+[[stage]]
+id = "L11"
+title = "Physical installer, boot and baseline restoration"
+milestone = "v0.3"
+requires = ["L05", "L06", "L10"]
+qualification_families = ["LAB-Q09", "LAB-Q05", "LAB-Q02"]
+scope = "Safely automate physical provisioning and recovery using reviewed installation and boot/media mechanisms."
+deliverables = ["Bounded media/boot/console adapters; immutable candidate/install input and reset baseline; explicitly scoped disk identity, firmware mutation separate", "Safe actual install/reimage, interrupted install recovery, clean baseline identity and sensitive-state sanitization"]
+exit_criteria = ["Actual nonvirtual reinstall and cold boot on dedicated disk; wrong target/storage refused; interrupted install independently recovered.", "Verify original media/candidate and post-boot state; corruption/reimage failure remains quarantined; no credential leakage or unsupported firmware operation."]
+real_prerequisites = "Dedicated physical target/test storage, verified OOB access, reviewed installer and applicable consumer prerequisites."
+
+[[stage]]
+id = "L12"
+title = "Physical peripherals and topology changes"
+milestone = "v0.3"
+requires = ["L06", "L10", "L11"]
+qualification_families = ["LAB-Q09", "LAB-Q10", "LAB-Q04"]
+scope = "Add typed real peripheral controls and independent instrumentation without product-native operation duplication."
+deliverables = ["Actual display/HPD and two-output capture, HID/USB switching, network/AP, audio, removable storage and radio fixtures as supported; extension capability catalogue for compute, sensors, input, media, battery/lid and other reviewed profiles", "Port identity/generation, observer grade, calibration and bounded operation/recovery manifests"]
+exit_criteria = ["Demonstrate real external link transitions with readback, stale topology denied; actual HID/input/storage/network/audio events as supported.", "Independently capture applicable two-output presentation; failed capture, device substitution, sensor disagreement or unsupported effect blocks claim."]
+real_prerequisites = "Real peripherals and compatible switches/capture/instruments; no simulated link disconnect counted as physical."
+
+[[stage]]
+id = "L13"
+title = "Fault orchestration and precision measurement"
+milestone = "v0.3"
+requires = ["L02", "L06", "L10", "L11", "L12"]
+qualification_families = ["LAB-Q02", "LAB-Q09", "LAB-Q10", "LAB-Q14"]
+scope = "Controlled physical and hybrid fault cases, calibrated clocks/sensors, preserve original deadlines and recover without blind replay."
+deliverables = ["Typed phase-bound fault injection for permitted power/process/controller/network/storage/port events; independent correlation", "Fault barriers, bounded delay/uncertainty, actual native/external capture, emergency stop and reset"]
+exit_criteria = ["Real representative permitted interruptions before/after effect and receipt, lost ACK, power loss and storage faults; independent re-observation and no false restoration.", "Original timing windows, clock boot generations and uncertainty/calibration recorded; reject unsupported hazards and contradictory/uncertain events; actual verified reset or quarantine."]
+real_prerequisites = "Dedicated actuated fixtures and independent sensors, safety policy and local emergency operator; physical faults only within rated limits."
+
+[[stage]]
+id = "L14"
+title = "Complete physical consumer adapter and Linura C handoff"
+milestone = "v0.3"
+requires = ["L06", "L07", "L10", "L11", "L12", "L13"]
+qualification_families = ["LAB-Q06", "LAB-Q09", "LAB-Q10", "LAB-Q11"]
+scope = "Exercise existing physical case request/runner/finalization/verification using external fixture controls; preserve Linura Q11 boundary."
+deliverables = ["Version-pinned Linura physical integration using original case inventory, root fixture contract, state and candidate verifier", "Infrastructure evidence link for all applicable actual cases including installation, session/input/accessibility, provider/audio/display/recovery; consumer-native observations"]
+exit_criteria = ["Actual maintained workstation with required physical outputs and full applicable exact-source C matrix, independent product verifier and no release promotion from Lab.", "Missing upstream case runner/prerequisite/operator/observer is blocked, not reimplemented or waived; record all inherited product obligations. Product release authority remains upstream."]
+real_prerequisites = "Real maintained physical workstation, complete consumer prerequisites and independent verifier; generic Lab profile may proceed but Linura C remains blocked until actual run."
+
+[[stage]]
+id = "L15"
+title = "Independent workloads and hybrid topology"
+milestone = "v0.4"
+requires = ["L07", "L09", "L10", "L11", "L12", "L13"]
+qualification_families = ["LAB-Q11", "LAB-Q14", "LAB-Q10"]
+scope = "Demonstrate product independence and multi-node test systems across independently verified real and virtual targets."
+deliverables = ["Non-Linura generic virtual consumer and maintained independent physical server/edge/board target with own oracle", "Hybrid topology multi-node leases, external service/measurement input and bounded finite case dependencies"]
+exit_criteria = ["Actual non-Linura virtual + physical run independent of Linura or agent engine, different mechanism/profile and independently verified outcomes.", "Real mixed topology, node loss, shared resource conflicts, bounded recovery; no new case meaning in core; unsupported class explicit."]
+real_prerequisites = "Separate actual non-Linura physical target and qualified virtual host, mixed test network and independent verifier."
+
+[[stage]]
+id = "L16"
+title = "Remote sites, distributed leases and controlled failover"
+milestone = "v0.4"
+requires = ["L04", "L08", "L13", "L15"]
+qualification_families = ["LAB-Q12", "LAB-Q03", "LAB-Q13"]
+scope = "Scale across independently enrolled remote lab sites with proven transactional authority and safe partition/failover."
+deliverables = ["Site federation/routing and authenticated outbound gateway; consistency/HA ADR using existing proven mechanisms", "Distributed conflict-closure reservation and complete hold/activation binding (or single effective transactional allocator), durable fences and no grant for incomplete holds/activation decision, bounded partial-delivery recovery, site-local safe contingency, reconnect/reconcile, controlled failover and audited metadata"]
+exit_criteria = ["Two actual independently enrolled site endpoints; disconnect/reorder/delay/duplicate, controller/gateway crash, stale worker and failover exercises prove one effective exclusive owner.", "Original deadlines retained; partial activation, expiry and stale backup cannot resurrect authority, no hazardous new effect on disconnected site; independently reconcile/restore and preserve committed attempts, uncertain groups quarantined."]
+real_prerequisites = "Actual separate site endpoints and declared HA/storage topology; simulation only diagnoses partition logic."
+
+[[stage]]
+id = "L17"
+title = "Multi-tenant policy, privacy and security qualification"
+milestone = "v0.4"
+requires = ["L04", "L06", "L08", "L16"]
+qualification_families = ["LAB-Q04", "LAB-Q06", "LAB-Q12", "LAB-Q13"]
+scope = "Qualify isolated namespaces/fleet groups, role separation, quotas, privacy and secret lifecycles before unrelated tenants."
+deliverables = ["Tenant isolation policy and admission budgets, fixture partition/reset, namespace-scoped artifact/cache accounting and scoped identities/keys and redacted export", "Protected human/operator/verifier roles, audit/access controls, cert rotation, retention/erasure/hold contracts"]
+exit_criteria = ["Cross-tenant fixture, credential, evidence, logs, session, network and resource-bypass attacks denied across actual sites; cleanup/remanence proof.", "Replay, revocation, namespace/authority substitution, quota/DoS and backup/restore access tests plus independent security review."]
+real_prerequisites = "Isolated actual site/worker/storage tenancy profiles; hostile physical or shared physical reuse only if separately qualified."
+
+[[stage]]
+id = "L18"
+title = "Provider SDK, conformance and portability"
+milestone = "v0.4"
+requires = ["L01", "L05", "L12", "L15", "L17"]
+qualification_families = ["LAB-Q01", "LAB-Q04", "LAB-Q14", "LAB-Q15"]
+scope = "Qualify narrow, versioned public adapter SDK/protocol and extensibility without universal runtime duplication."
+deliverables = ["Conformance suite, version/capability negotiation, bounded external drivers and install/upgrade policy", "At least two real distinct provider/environment profiles; compatibility and licensing/SBOM outcomes"]
+exit_criteria = ["Generic consumers work without product imports; real distinct supported provider(s) pass equivalent applicable cases plus failure/unsupported/timeout paths.", "Golden vectors and API/migration/ABI compatibility; malicious plugin/code/oversized claims refused; license inventory and real capability matrix."]
+real_prerequisites = "Actual second provider/environment profile with reviewed driver, isolation, supported version and measured capabilities."
+
+[[stage]]
+id = "L19"
+title = "Efficiency, capacity and resilience qualification"
+milestone = "v1.0"
+requires = ["L06", "L08", "L09", "L13", "L15", "L16", "L17", "L18"]
+qualification_families = ["LAB-Q02", "LAB-Q03", "LAB-Q12", "LAB-Q13", "LAB-Q14"]
+scope = "Measure and optimize safe scheduling, cache/transfer and bounded operation under representative real and synthetic workloads."
+deliverables = ["Pinned benchmark suite, memory/CPU/disk/bandwidth/queue/latency/fairness/fixture-use budgets and reports", "Measured optimization versus baseline, bounded workload tests, mixed 24-hour soak, fault and recovery metrics"]
+exit_criteria = ["Reviewed stress/soak and workload/hardware thresholds from qualification plan met with all applicable proofs intact; independently replay/report measurement.", "Real multi-site faults, pressure, cleanup and no stale pass or secret leakage; tail latency, utilization and RPO/RTO outcomes with error rates; diagnose any blocked capacity."]
+real_prerequisites = "Dedicated measured benchmark host/storage + actual virtual/physical/hybrid and site fixtures; no unsupported throughput claim."
+
+[[stage]]
+id = "L20"
+title = "Production operations and release support closure"
+milestone = "v1.0"
+requires = ["L07", "L08", "L09", "L14", "L15", "L16", "L17", "L18", "L19"]
+qualification_families = ["LAB-Q01", "LAB-Q02", "LAB-Q03", "LAB-Q04", "LAB-Q05", "LAB-Q06", "LAB-Q07", "LAB-Q08", "LAB-Q09", "LAB-Q10", "LAB-Q11", "LAB-Q12", "LAB-Q13", "LAB-Q14", "LAB-Q15"]
+scope = "Publish a bounded production Lab release for declared profiles only after implementation, real qualification and operational/security closure."
+deliverables = ["Reviewed install/upgrade/rollback, backup/restore, emergency/drain/quarantine, incident docs and operator support policy", "Exact current-source builds, signed/provenanced artifacts, SBOM/license and independent security review, CI/release gates and frozen supported matrix"]
+exit_criteria = ["Complete applicable inherited LAB-Q01–LAB-Q15 with exact-head/merge candidate and actual reviewed profile artifacts, verified release install and independent signoff.", "Actual HA/DR/restore, cert rotation, storage pressure and incident drills. Every mandatory readiness target in foundation.toml, including actual Linura A/B/C reference and independent generic profiles, requires matching evidence; unavailable consumer prerequisites block planned v1, not Lab development or upstream policies. No missing target waived."]
+real_prerequisites = "Actual production-representative declared lab profiles, real complete consumer prerequisites, approved deployment and protected release path. No product release/support promotion by Lab."
