@@ -1,6 +1,6 @@
 # AGENTS.md — Linura Lab engineering contract
 
-Build advanced, complete, general-purpose, efficient and production-qualified **test infrastructure** independent of any product, model, cloud, or CI provider. Use [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md), [contracts/roadmap.toml](contracts/roadmap.toml), [docs/BOUNDARIES.md](docs/BOUNDARIES.md), [SECURITY.md](SECURITY.md), [docs/QUALIFICATION.md](docs/QUALIFICATION.md), [docs/OPERATIONS.md](docs/OPERATIONS.md), [docs/ENGINEERING.md](docs/ENGINEERING.md) and relevant ADRs before changes. Follow any scoped AGENTS.md in affected directories. The architecture defines targets; only exact-source, independently verified evidence establishes support.
+Build advanced, complete, general-purpose, efficient and production-qualified **test infrastructure** independent of any product, model, cloud, or CI provider. Use [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md), [contracts/roadmap.toml](contracts/roadmap.toml), [contracts/foundation.toml](contracts/foundation.toml), [docs/CONTROL.md](docs/CONTROL.md), [docs/FIXTURES.md](docs/FIXTURES.md), [docs/EVIDENCE.md](docs/EVIDENCE.md), [docs/BOUNDARIES.md](docs/BOUNDARIES.md), [SECURITY.md](SECURITY.md), [docs/QUALIFICATION.md](docs/QUALIFICATION.md), [docs/OPERATIONS.md](docs/OPERATIONS.md), [docs/ENGINEERING.md](docs/ENGINEERING.md) and relevant ADRs before changes. Follow any scoped AGENTS.md in affected directories. The architecture defines targets; only exact-source, independently verified evidence establishes support.
 
 ## Mandatory rules
 
@@ -15,4 +15,4 @@ Build advanced, complete, general-purpose, efficient and production-qualified **
 
 ## Initial architecture checks
 
-Run `python3 tools/check_architecture.py` at the repository root for documentation links, ledger integrity, dependency order and qualification-family coverage. This checks the design ledger only; it is **not** a runtime, security, physical or release qualification. Once implementation is added, update the checked engineering commands and profiles in the same PR, preserving upstream/applicable gates.
+Run `python3 tools/check_architecture.py` and `python3 -m unittest discover -s tests/tooling -v` at the repository root for documentation links, ledger integrity, dependency order, invariant ownership, readiness graph and qualification-family coverage. The registries are target-only; status/result records are separate and reviewed. This checks the design ledger only; it is **not** a runtime, security, physical or release qualification. Once implementation is added, update the checked engineering commands and profiles in the same PR, preserving upstream/applicable gates.

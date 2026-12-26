@@ -17,7 +17,7 @@ Product qualification requires virtual and real device infrastructure, independe
 5. Prefer proven transaction storage and content-addressed artifact backend interfaces (embedded relational state + local objects first). Select actual libraries, encodings, cryptographic algorithms, schemas and provider tools in later focused ADRs with compatibility and security tests; no bespoke distributed consensus. Local working path precedes HA.
 6. Keep external actuators and independent observers outside the DUT's control. Enforce fencing, quotas, hazard interlocks and durable prepare/reconcile at the last dispatch boundary. Do not promise exactly-once external effects.
 7. Keep network services, CI systems, external planners and product clients optional; ACME/vendor/CI-specific metadata is adapter data rather than domain authority. Review upstream license obligations for every dependency. Preserve existing AGPLv3 license.
-8. Publish architecture status honestly; first production claim limited to named qualified profiles after exact-source implementation, security and operational checks and actual infrastructure execution.
+8. Publish architecture status honestly; separate target-only plan/invariant/readiness registries and independent source-bound evidence records. The first planned production claim is limited to named qualified profiles after exact-source implementation, security and operational checks and actual infrastructure execution.
 
 ## Alternatives considered
 

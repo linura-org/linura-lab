@@ -20,7 +20,8 @@ No model is required. A test producer, automated interaction, recording, hardwar
 
 - [Architecture](ARCHITECTURE.md) — domain, control, data, deployment and failure semantics.
 - [Project boundaries](docs/BOUNDARIES.md) — reuse, non-duplication and integration with product-owned qualification.
-- [Roadmap](ROADMAP.md) and [stage ledger](contracts/roadmap.toml) — dependency-ordered implementation and qualification.
+- [Roadmap](ROADMAP.md), [stage ledger](contracts/roadmap.toml) and [foundation registry](contracts/foundation.toml) — dependency-ordered implementation, invariants and explicit readiness targets.
+- [Control semantics](docs/CONTROL.md), [fixture model](docs/FIXTURES.md) and [evidence contract](docs/EVIDENCE.md) — separate authority, hardware grades and custody.
 - [Security](SECURITY.md) — threat model and engineering requirements.
 - [Qualification](docs/QUALIFICATION.md) — proof obligations, profiles and release criteria.
 - [Operations](docs/OPERATIONS.md) — target lab topology, bootstrap and recovery.

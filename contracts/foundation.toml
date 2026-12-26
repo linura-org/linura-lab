@@ -1,0 +1,250 @@
+schema_version = 1
+kind = "proposed-design-obligations"
+status_authority = "separate-reviewed-evidence-records"
+no_automatic_support_promotion = true
+
+[[invariant]]
+id = "LAB-I01"
+title = "Plan is not authority"
+established_by = ["L01", "L04"]
+qualification_families = ["LAB-Q01", "LAB-Q04"]
+obligation = "Every privilege-bearing operation is bound to exact candidate/profile/plan, principal, resource/generation, epoch, permitted effect and original deadline. Read-only actions do not effect repairs."
+
+[[invariant]]
+id = "LAB-I02"
+title = "Durable effect ambiguity"
+established_by = ["L02", "L04", "L13"]
+qualification_families = ["LAB-Q02", "LAB-Q04", "LAB-Q10"]
+obligation = "Persist intent and single-operation admission at controller/gateway; old transport may not manufacture a new grant. Reobserve unknown external effect, never blindly replay; cancellation leaves recovery obligations."
+
+[[invariant]]
+id = "LAB-I03"
+title = "Exclusive conflict-closure and fencing"
+established_by = ["L03", "L04", "L16"]
+qualification_families = ["LAB-Q03", "LAB-Q04", "LAB-Q12"]
+obligation = "Reserve all exclusive/shared-capacity dependencies atomically within authority domain. Last actuator verifies live fence; incomplete hold set or missing activation decision cannot authorize work; partial delivery or uncertain effect requires reconciliation, and expired, uncertain or restored epochs cannot free or revive authority."
+
+[[invariant]]
+id = "LAB-I04"
+title = "Fixture lifecycle independent of attempt"
+established_by = ["L02", "L03", "L10"]
+qualification_families = ["LAB-Q02", "LAB-Q03", "LAB-Q09"]
+obligation = "A terminal attempt preserves outcome and outstanding recovery obligations; verified clean safe baseline required before resource reuse. Unknown ownership/identity/cleanup stays quarantined."
+
+[[invariant]]
+id = "LAB-I05"
+title = "Isolated execution and least privilege"
+established_by = ["L04", "L08", "L17"]
+qualification_families = ["LAB-Q04", "LAB-Q13"]
+obligation = "No untrusted job, DUT or fork receives host/management/actuator/export credentials. Authenticated scoped roles and grant enforcement on every effect/read/export; actual sandbox and cross-tenant negative tests."
+
+[[invariant]]
+id = "LAB-I06"
+title = "Immutable candidate and cache provenance"
+established_by = ["L05", "L06"]
+qualification_families = ["LAB-Q05", "LAB-Q06"]
+obligation = "Verify source/build/image/actual installed candidate, runner and artifact identity; only complete immutable inputs may be cached; no cross-attempt evidence or grants as fresh facts; failed/stale input cannot silently substitute."
+
+[[invariant]]
+id = "LAB-I07"
+title = "Closed independently acquired evidence"
+established_by = ["L06", "L13"]
+qualification_families = ["LAB-Q06", "LAB-Q10"]
+obligation = "Inventory belongs to reviewed profile, bind actual subject/attempt/operation, independent observer and acquisition timing/grade; independently recompute from sealed bytes. Missing, stale, contradictory, duplicated or substituted proof cannot pass."
+
+[[invariant]]
+id = "LAB-I08"
+title = "Product and Lab verdict separation"
+established_by = ["L07", "L09", "L14", "L15"]
+qualification_families = ["LAB-Q07", "LAB-Q08", "LAB-Q11"]
+obligation = "Reuse original consumer runner, case, exact source and semantic oracle; Lab owns acquisition and infra disposition. Never duplicate or mutate consumer qualification/policy/release acceptance; generic profile independently usable."
+
+[[invariant]]
+id = "LAB-I09"
+title = "Real human checkpoint and protected sessions"
+established_by = ["L08", "L09"]
+qualification_families = ["LAB-Q04", "LAB-Q08"]
+obligation = "Scoped console bound to actual target, operator, role and time; human checkpoint genuinely human where required, denial/expiry not bypassed; independent recovery/verifier and no protected credential capture."
+
+[[invariant]]
+id = "LAB-I10"
+title = "Physicality and actual mechanism grade"
+established_by = ["L10", "L12", "L13"]
+qualification_families = ["LAB-Q09", "LAB-Q10"]
+obligation = "Actual enrolled physical subject, measured topology, corroborating nonvirtual proof, independent external sensing/calibration; virtual or logical link cannot promote to actual physical effect; unsupported mechanisms blocked."
+
+[[invariant]]
+id = "LAB-I11"
+title = "Local safety and independent recovery"
+established_by = ["L10", "L11", "L13"]
+qualification_families = ["LAB-Q09", "LAB-Q10", "LAB-Q02"]
+obligation = "Operator dedicated assets, closed risk classes and local interlocks, independently reachable control/safe stop, recovery/reset with verified boot/candidate and sanitization. No hazardous operation or general host control from source."
+
+[[invariant]]
+id = "LAB-I12"
+title = "Clock and original-window integrity"
+established_by = ["L01", "L06", "L13", "L16"]
+qualification_families = ["LAB-Q01", "LAB-Q06", "LAB-Q10", "LAB-Q12"]
+obligation = "Separate queue, operation, lease, confirmation, observer and cleanup windows; monotonic with boot identity, wall uncertainty. No deadline extension or inferred ordering after restart/retry/partition."
+
+[[invariant]]
+id = "LAB-I13"
+title = "Private evidence custody and role separation"
+established_by = ["L06", "L17"]
+qualification_families = ["LAB-Q06", "LAB-Q04", "LAB-Q13"]
+obligation = "Closed verified inventory, safe bounded parsing, scoped immutable references and audited export, separate verifier and publishing credentials; no credential/protected input/private cross-tenant equality leak; GC/restore preserves referenced bytes."
+
+[[invariant]]
+id = "LAB-I14"
+title = "Bounded deterministic scheduling and resource accounting"
+established_by = ["L03", "L05", "L19"]
+qualification_families = ["LAB-Q03", "LAB-Q05", "LAB-Q14"]
+obligation = "Stable constraint matching/tie-break, topology and capacity closure, queue fairness/budgets, recovery headroom; measured optimization cannot weaken evidence, timing, safety or independence."
+
+[[invariant]]
+id = "LAB-I15"
+title = "Stand-alone provider-neutral execution"
+established_by = ["L07", "L15", "L18"]
+qualification_families = ["LAB-Q07", "LAB-Q11", "LAB-Q14"]
+obligation = "Generic virtual/interactive/physical and hybrid profile independent of product/agent/cloud/CI; reuse proven narrow mechanisms with capability and failure conformance, no duplicate general compute or build system."
+
+[[invariant]]
+id = "LAB-I16"
+title = "Partition and restore safe authority"
+established_by = ["L02", "L16", "L17"]
+qualification_families = ["LAB-Q02", "LAB-Q12", "LAB-Q13"]
+obligation = "Actual site partition, crash/restore, stale worker and gateway loss do not revive grants or duplicate controlling owners. Locally only preauthorized safe contingency; fail closed/quarantine if exclusive control cannot be proven."
+
+[[invariant]]
+id = "LAB-I17"
+title = "Versioned intentional public boundary"
+established_by = ["L01", "L18"]
+qualification_families = ["LAB-Q01", "LAB-Q04", "LAB-Q14", "LAB-Q15"]
+obligation = "Reviewed bounded protocol/SDK/schema and migration, real distinct provider conformance, dependency/provenance/licensing; private product/agent internals and raw privileged mechanisms not exposed."
+
+[[invariant]]
+id = "LAB-I18"
+title = "Explicit support and independent release"
+established_by = ["L00", "L19", "L20"]
+qualification_families = ["LAB-Q01", "LAB-Q13", "LAB-Q14", "LAB-Q15"]
+obligation = "Target plan is not evidence. Independent exact-head and merge-candidate review/evidence, real named profiles, security/operations/restore/soak and protected release; no automatic consumer support promotion."
+
+[[readiness_target]]
+id = "lab-automated-vm"
+title = "Automated standalone virtual reference"
+kind = "lab"
+stage = "L07"
+requires = []
+qualification_families = ["LAB-Q07", "LAB-Q11"]
+mandatory_for_planned_release = true
+proof = "Actual qualified VM, independently verified generic result and cleanup; no product dependency."
+
+[[readiness_target]]
+id = "lab-interactive-vm"
+title = "Interactive standalone virtual reference"
+kind = "lab"
+stage = "L09"
+requires = ["lab-automated-vm"]
+qualification_families = ["LAB-Q08", "LAB-Q04"]
+mandatory_for_planned_release = true
+proof = "Actual isolated interactive session, input/render and independent recovery/protected human checkpoint where declared."
+
+[[readiness_target]]
+id = "lab-physical-workstation"
+title = "Independent maintained physical workstation mechanisms"
+kind = "lab"
+stage = "L13"
+requires = []
+qualification_families = ["LAB-Q09", "LAB-Q10", "LAB-Q02"]
+mandatory_for_planned_release = true
+proof = "Actual dedicated workstation, required physical outputs, external boot, port/power controls, sensing, safe faults and verified restoration; no consumer verdict implied."
+
+[[readiness_target]]
+id = "linura-a"
+title = "Reference Linura automated VM integration"
+kind = "consumer"
+stage = "L07"
+requires = ["lab-automated-vm"]
+qualification_families = ["LAB-Q07", "LAB-Q11"]
+mandatory_for_planned_release = true
+proof = "Actual exact-source A runner, applicable complete consumer matrix and consumer evidence binding/parity, not diagnostic subset."
+
+[[readiness_target]]
+id = "linura-b"
+title = "Reference Linura interactive VM integration"
+kind = "consumer"
+stage = "L09"
+requires = ["lab-interactive-vm", "linura-a"]
+qualification_families = ["LAB-Q08", "LAB-Q11", "LAB-Q04"]
+mandatory_for_planned_release = true
+proof = "Actual applicable B matrix, same exact consumer substrate/runtime and authentic protected interaction/recovery/verifier. B optional remains upstream policy, but planned Lab reference proof requires actual B."
+
+[[readiness_target]]
+id = "linura-c"
+title = "Reference Linura maintained physical integration"
+kind = "consumer"
+stage = "L14"
+requires = ["lab-physical-workstation", "linura-a"]
+qualification_families = ["LAB-Q06", "LAB-Q09", "LAB-Q10", "LAB-Q11"]
+mandatory_for_planned_release = true
+proof = "Actual full applicable consumer C/Q11 matrix including required substrate, physical resources and independent consumer binding. No virtual substitute; no consumer B requirement added upstream; no product release by Lab."
+
+[[readiness_target]]
+id = "lab-generic-hybrid"
+title = "Independent consumer and real mixed topology"
+kind = "lab"
+stage = "L15"
+requires = ["lab-automated-vm", "lab-interactive-vm", "lab-physical-workstation"]
+qualification_families = ["LAB-Q11", "LAB-Q14", "LAB-Q10"]
+mandatory_for_planned_release = true
+proof = "Non-Linura virtual and independent physical server/edge/reference, own oracle, real mixed topology and failures/cleanup."
+
+[[readiness_target]]
+id = "lab-distributed"
+title = "Independent sites and fenced failover"
+kind = "lab"
+stage = "L16"
+requires = ["lab-generic-hybrid"]
+qualification_families = ["LAB-Q12", "LAB-Q03", "LAB-Q13"]
+mandatory_for_planned_release = true
+proof = "Actual two site endpoints, partition/failover/restore under declared deployment with durable fences, independently observed reconciliation."
+
+[[readiness_target]]
+id = "lab-isolated-tenancy"
+title = "Qualified namespace and tenancy profiles"
+kind = "lab"
+stage = "L17"
+requires = ["lab-distributed"]
+qualification_families = ["LAB-Q04", "LAB-Q06", "LAB-Q12", "LAB-Q13"]
+mandatory_for_planned_release = true
+proof = "Actual isolation/roles/quotas/revocation, storage/capture privacy, verified cleanup; hostile physical sharing only with separately declared support."
+
+[[readiness_target]]
+id = "lab-provider-portability"
+title = "Real provider conformance and portability"
+kind = "lab"
+stage = "L18"
+requires = ["lab-generic-hybrid", "lab-isolated-tenancy"]
+qualification_families = ["LAB-Q01", "LAB-Q04", "LAB-Q14", "LAB-Q15"]
+mandatory_for_planned_release = true
+proof = "At least two real distinct supported provider/environment profiles, equivalent applicable conformance and reviewed versioned interface; no unsupported breadth implied."
+
+[[readiness_target]]
+id = "lab-resilience-performance"
+title = "Measured efficiency and resilience"
+kind = "lab"
+stage = "L19"
+requires = ["lab-generic-hybrid", "lab-distributed", "lab-isolated-tenancy", "lab-provider-portability"]
+qualification_families = ["LAB-Q02", "LAB-Q03", "LAB-Q12", "LAB-Q13", "LAB-Q14"]
+mandatory_for_planned_release = true
+proof = "Reviewed stress and capacity thresholds, real mixed 24-hour soak, adverse outcomes and recovery; measured actual operational budgets."
+
+[[readiness_target]]
+id = "lab-release-closure"
+title = "Production release closure for planned named profiles"
+kind = "lab"
+stage = "L20"
+requires = ["lab-automated-vm", "lab-interactive-vm", "lab-physical-workstation", "linura-a", "linura-b", "linura-c", "lab-generic-hybrid", "lab-distributed", "lab-isolated-tenancy", "lab-provider-portability", "lab-resilience-performance"]
+qualification_families = ["LAB-Q01", "LAB-Q02", "LAB-Q03", "LAB-Q04", "LAB-Q05", "LAB-Q06", "LAB-Q07", "LAB-Q08", "LAB-Q09", "LAB-Q10", "LAB-Q11", "LAB-Q12", "LAB-Q13", "LAB-Q14", "LAB-Q15"]
+mandatory_for_planned_release = true
+proof = "Independently reviewed exact-source plan and all named readiness targets have matching evidence; actual packaging/installation/upgrade/restore and incident drill, protected publication, explicit bounded support matrix. Not product release promotion."
