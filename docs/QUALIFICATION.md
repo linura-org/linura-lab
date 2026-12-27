@@ -57,6 +57,12 @@ Do not make all consumers use Linura's schema or redefine their pass criteria. P
 
 ## 5. Measurable engineering and operational targets
 
+Use [resource experiments](RESOURCE-EXPERIMENTS.md) for LAB-Q14 pressure
+and scaling comparisons. Verify actual exposure under LAB-Q06 and apply
+LAB-Q07–LAB-Q11 as appropriate to the fixture and consumer. Account for
+failed, blocked and indeterminate attempts separately. Retain all mandatory
+cases regardless of diagnostic sampling or fixture availability.
+
 Before implementation of the applicable stage, freeze test workload, hardware/OS/toolchain versions, limits, units and acceptance thresholds in a reviewed profile/benchmark contract; compare like for like, report negative outcomes and variance. Initial suggested **engineering targets**, not achieved performance or guarantees:
 
 | Measure | Starting target for reference qualification |
