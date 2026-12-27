@@ -49,6 +49,12 @@ CRITICAL_ANCESTRY = {
     "L18": {"L15", "L17"},
     "L19": {"L16", "L17", "L18"},
 }
+# Preserve the existing minimum ownership and qualification coverage for
+# acquisition and custody even when another stage covers the same family.
+ARTIFACT_COVERAGE = {
+    "LAB-I06": ({"L05", "L06"}, {"LAB-Q05", "LAB-Q06"}),
+    "LAB-I13": ({"L06", "L17"}, {"LAB-Q04", "LAB-Q06", "LAB-Q13"}),
+}
 # Guard the agreed first-release target scope and each role's owning stage, not
 # its actual status. A reviewed ADR + contract/validator revision can change it.
 TARGETS = {
@@ -258,6 +264,10 @@ def foundation_errors(foundation: Any, ledger: Any) -> list[str]:
             if not strings(owners, 1) or len(set(owners)) != len(owners) or not set(owners) <= set(STAGE_IDS):
                 errors.append(f"{iid}: missing, duplicate or unknown invariant owner")
                 continue
+            if iid in ARTIFACT_COVERAGE:
+                required_owners, required_gates = ARTIFACT_COVERAGE[iid]
+                if not required_owners.issubset(owners) or not required_gates <= gates:
+                    errors.append(f"{iid}: missing artifact owner or qualification family")
             if not gates <= set().union(*(stage_families[s] for s in owners)):
                 errors.append(f"{iid}: owner stages do not cover mapped qualification families")
         if covered != FAMILIES:

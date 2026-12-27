@@ -101,6 +101,17 @@ class ContractTests(unittest.TestCase):
     def test_unmapped_invariant_gate(self):
         self.reject_foundation(lambda f: f["invariant"][0].update(qualification_families=["LAB-Q09"]), "owner stages")
 
+    def test_artifact_ownership_and_family_removal(self):
+        for iid in ("LAB-I06", "LAB-I13"):
+            row = next(r for r in self.foundation["invariant"] if r["id"] == iid)
+            for field in ("established_by", "qualification_families"):
+                for value in row[field]:
+                    with self.subTest(invariant=iid, field=field, removed=value):
+                        def remove_requirement(f):
+                            target = next(r for r in f["invariant"] if r["id"] == iid)
+                            target[field].remove(value)
+                        self.reject_foundation(remove_requirement, "missing artifact owner")
+
     def test_removed_readiness_target(self):
         self.reject_foundation(lambda f: f["readiness_target"].pop(4), "inventory changed")
 

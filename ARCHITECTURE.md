@@ -186,6 +186,14 @@ First-party Lab code uses Rust by default; adapters invoke existing tools as sep
 
 ## 11. Efficiency and evolvability
 
+[Resource experiments](docs/RESOURCE-EXPERIMENTS.md) separate the controller,
+build and execution host, device under test, and measurement costs. The existing
+allocator protects recovery capacity across shared bottlenecks. The gateway
+applies only admitted test effects. Independent observers establish actual
+exposure and restoration. A consumer owns its workload, thresholds, diagnostic
+mix and acceptance. Lab can test small targets on a larger host without
+treating host capacity as a product requirement.
+
 Incremental candidate impact selection for development diagnostics only; consumer-owned complete matrices remain required for qualification. Deduplicate jobs by exact immutable request identity without collapsing distinct attempts or independent verifier runs. Cancel superseded development work only after safe cleanup; preserve required release/recovery runs. Pin and verify build caches, immutable base images and drivers, use overlays, queue quotas and bounded parallelism under topology constraints. Cache eviction protects referenced evidence; no silent spill to unrelated filesystems. Stream logs/video with strict bounds; request only necessary measurements, preserve original proof requirements and avoid lossy conversion of normative evidence. Measure p50/p95/p99 queue, allocation, preparation, dispatch and recovery latencies with error/coverage rates, memory, CPU, disk, bandwidth and fixture utilization; do not optimize by weakening cases, timing windows, independence or safety.
 
 Analytics or external agent systems may propose test selection, scheduling weights, new cases or hardware experiments. A reviewed change receives an immutable plan/profile revision and same admission/verification path; no direct actuator handles, self-approved verifiers, autonomous privilege expansion or learned outcome promoted as truth. General knowledge, memory, agent coordination, semantic version evolution and adaptive computation belong outside Lab. Store only lab operational history and evidence required for resource control and qualification.

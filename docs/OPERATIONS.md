@@ -19,7 +19,14 @@ flowchart TB
     PERSON --> SITE
 ```
 
-One control instance may run on a modest existing cloud VM or dedicated local controller, if verified CPU/RAM/storage/network and isolation are sufficient; cloud virtualization support is not assumed. Start A/B on a verified KVM-capable Linux host with dedicated scratch/evidence volume; e.g. a used 8-core/32-GiB/1-TB machine as an initial sizing hypothesis, not a qualification requirement. The current Linura interactive profile requires genuine KVM and its reviewed 4-vCPU/6144-MiB guest, not a lowered spec or silent TCG fallback. Measure actual concurrent resource demands, artifact/video space and reserve before buying/sizing. The cloud control host is never the destructive DUT.
+One control instance may run on a modest existing cloud VM or dedicated local controller, if verified CPU/RAM/storage/network and isolation are sufficient; cloud virtualization support is not assumed. Start with one disposable guest at a time on an eligible existing KVM host with dedicated scratch and evidence capacity. The current Linura interactive profile requires genuine KVM and its reviewed 4-vCPU/6144-MiB guest, not a lowered spec or silent TCG fallback. Measure actual concurrent resource demands, artifact/video space and reserve before buying/sizing. The cloud control host is never the destructive DUT.
+
+Size by [measured demand](RESOURCE-EXPERIMENTS.md). Separate build peaks from
+guest runs where possible. If serial runs preserve the contract but queue
+delay exceeds the reviewed target, compare verified on-demand capacity for
+occasional peaks with a larger host for sustained demand. Prefer older or
+inexpensive dedicated physical devices when they meet the exact fixture,
+instrumentation, safety and recovery requirements.
 
 For C, use a **separate dedicated workstation** (not the A/B host or personal machine); independently powered site gateway and recovery console, actual multi-output GPU/display setup (two identified physical outputs for Linura S21), Ethernet/Wi-Fi/Bluetooth, audio, USB/removable media, dedicated resettable disk and appropriate fixture instrumentation. Initial controller can be a separate small PC/SBC; remote console device may serve as an actuator/capture adapter, not the trust root. Verify out-of-band power/boot access and reset before any physical fault. For non-Linura generality, add an independently maintained server/edge/board fixture with its own generic profile and oracle; multi-site needs a second actual site endpoint. Generic hardware must not replace the workstation fixture.
 
