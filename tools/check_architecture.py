@@ -17,6 +17,7 @@ MANDATORY = (
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "SECURITY.md", "AGENTS.md",
     "docs/BOUNDARIES.md", "docs/ENGINEERING.md", QUALIFICATION,
     "docs/OPERATIONS.md", "docs/CONTROL.md", "docs/FIXTURES.md", "docs/EVIDENCE.md",
+    "docs/ARTIFACTS.md",
     "docs/adr/0001-foundation.md", "docs/reviews/L00-internal-review.md",
     LEDGER, FOUNDATION, "LICENSE",
     "tools/check_architecture.py", "tests/tooling/test_check_architecture.py",

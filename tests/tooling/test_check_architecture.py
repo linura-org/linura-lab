@@ -195,6 +195,11 @@ class DocumentTests(unittest.TestCase):
         p.symlink_to(self.root / "README.md")
         self.assertTrue(any("missing or unsafe required file" in e for e in document_errors(self.root)))
 
+    def test_missing_artifact_contract(self):
+        (self.root / "docs/ARTIFACTS.md").unlink()
+        self.assertIn("missing or unsafe required file: docs/ARTIFACTS.md",
+                      document_errors(self.root))
+
     def test_unsafe_scheme(self):
         (self.root / "README.md").write_text("[danger](file:///etc/passwd)\n")
         self.assertTrue(any("unsupported link scheme" in e for e in document_errors(self.root)))

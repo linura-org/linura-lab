@@ -43,7 +43,7 @@ id = "LAB-I06"
 title = "Immutable candidate and cache provenance"
 established_by = ["L05", "L06"]
 qualification_families = ["LAB-Q05", "LAB-Q06"]
-obligation = "Verify source/build/image/actual installed candidate, runner and artifact identity; only complete immutable inputs may be cached; no cross-attempt evidence or grants as fresh facts; failed/stale input cannot silently substitute."
+obligation = "Verify source/build/image/actual installed candidate, runner and artifact identity; only complete immutable inputs may be cached; retain required exact-input closure independently of disposable cache, enforce reviewed transport and current eligibility, independently verify every retrieval, and block unavailable/mismatched input; no cross-attempt evidence or grants as fresh facts; failed/stale input cannot silently substitute."
 
 [[invariant]]
 id = "LAB-I07"
@@ -92,7 +92,7 @@ id = "LAB-I13"
 title = "Private evidence custody and role separation"
 established_by = ["L06", "L17"]
 qualification_families = ["LAB-Q06", "LAB-Q04", "LAB-Q13"]
-obligation = "Closed verified inventory, safe bounded parsing, scoped immutable references and audited export, separate verifier and publishing credentials; no credential/protected input/private cross-tenant equality leak; GC/restore preserves referenced bytes."
+obligation = "Closed verified inventory, safe bounded parsing, scoped immutable references and audited export, separate verifier and publishing credentials; no credential/protected input/private cross-tenant equality leak; GC/restore preserves referenced bytes and protected input closure, with generation-bound reference retirement and independently verified recovery."
 
 [[invariant]]
 id = "LAB-I14"
