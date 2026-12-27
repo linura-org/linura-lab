@@ -70,7 +70,7 @@ requires = ["L01", "L04"]
 qualification_families = ["LAB-Q05", "LAB-Q07", "LAB-Q14"]
 scope = "Stage digest-pinned candidate/image inputs, verify actual installed bytes, preserve build/runner ownership and provision disposable virtual targets."
 deliverables = ["Artifact local backend/cache interface, private run scratch, clean image/overlay and verified reset", "QEMU/KVM adapter or reuse qualified product launcher; verified runtime/guest/resource inventory", "Disposable guest sizing and scoped workload limits with independent readback"]
-exit_criteria = ["Actual VM provision/boot/case/reset with independent installed identity; reject wrong image/binary/source/cache/volume and lack of required KVM.", "Bounded staged artifact parsers, lost/corrupt/out-of-space transfer, reset verification and safe cache eviction.", "Distinguish effective quota from guest inventory and reject silent capacity changes."]
+exit_criteria = ["Actual VM provision/boot/case/reset with independent installed identity; reject wrong image/binary/source/cache/volume and lack of required KVM.", "Bounded staged artifact parsers, lost/corrupt/out-of-space transfer, reset verification and safe cache eviction.", "Distinguish effective quota from guest inventory and reject silent capacity changes.", "Demonstrate verified local input staging after cache eviction and upstream loss. Reject substituted bytes, unapproved transport and incomplete offline inputs."]
 real_prerequisites = "Verified real virtualization host; select pinned tooling and usable KVM for profiles requiring it."
 
 [[stage]]
@@ -81,7 +81,7 @@ requires = ["L01", "L02", "L04"]
 qualification_families = ["LAB-Q06", "LAB-Q04", "LAB-Q13"]
 scope = "Bind immutable acquisition receipts, source/attempt/fixture/observer and closed artifact inventory; separately run approved consumer verifiers."
 deliverables = ["Bounded private capture/staging/export interface, streaming digest and immutable manifest, readback", "Independent validator/oracle runner, provenance vs semantic result separation, aggregate components, namespace-scoped retention/GC, staged/committed recovery and failure disposition", "Per-phase requested, enforced, observed and restored quantities with subject and uncertainty"]
-exit_criteria = ["Reproduce approved independent verifier on same retained bytes; reject missing/stale/corrupt/extra/symlinked artifacts, malicious archives/media, producer-only pass and contradictory evidence.", "Separate credential-free admission from uploader; access/retention/GC and failure/restore verified; no product support write path.", "Detect missing exposure, observer loss and host interference without discarding target failures."]
+exit_criteria = ["Reproduce approved independent verifier on same retained bytes; reject missing/stale/corrupt/extra/symlinked artifacts, malicious archives/media, producer-only pass and contradictory evidence.", "Separate credential-free admission from uploader; access/retention/GC and failure/restore verified; no product support write path.", "Detect missing exposure, observer loss and host interference without discarding target failures.", "Recover interrupted publication and independently restore protected references and bytes. Reject stale generations and deletion during active use or hold."]
 real_prerequisites = "Real isolated producer/verifier processes, actual file/inventory faults and private storage; no consumer verdict without actual oracle."
 
 [[stage]]
@@ -92,7 +92,7 @@ requires = ["L03", "L05", "L06"]
 qualification_families = ["LAB-Q07", "LAB-Q11"]
 scope = "Complete first local automated run end to end; preserve existing exact-source Linura Level A runner and gates."
 deliverables = ["Generic standalone VM profile + independent oracle; consumer adapter calls existing reviewed Linura A runner", "Source-bound end-to-end receipt, failure/timeout cases, exact guest identity and capture, safely verified disposal", "Generic constrained guest and matched control as separate variants"]
-exit_criteria = ["Actual generic VM success and fault cases from submission through safe reset/evidence replay.", "Standalone automated VM capability and linura-a target are separate. For linura-a actual exact-head complete applicable matrix and unchanged consumer binding required; missing consumer prerequisites block that target, not generic Lab development.", "Demonstrate measured limits, relief and reset without altering pinned consumer runs."]
+exit_criteria = ["Actual generic VM success and fault cases from submission through safe reset/evidence replay.", "Standalone automated VM capability and linura-a target are separate. For linura-a actual exact-head complete applicable matrix and unchanged consumer binding required; missing consumer prerequisites block that target, not generic Lab development.", "Demonstrate measured limits, relief and reset without altering pinned consumer runs.", "Boot from retained approved inputs with a cold cache and verify installed identity, fresh attempt outputs and original consumer acceptance boundaries."]
 real_prerequisites = "Real VM host/guest, qualified source/substrate and consumer runner/verifier; generic fixture can establish standalone infrastructure."
 
 [[stage]]
@@ -191,7 +191,7 @@ requires = ["L04", "L08", "L13", "L15"]
 qualification_families = ["LAB-Q12", "LAB-Q03", "LAB-Q13"]
 scope = "Scale across independently enrolled remote lab sites with proven transactional authority and safe partition/failover."
 deliverables = ["Site federation/routing and authenticated outbound gateway; consistency/HA ADR using existing proven mechanisms", "Distributed conflict-closure reservation and complete hold/activation binding (or single effective transactional allocator), durable fences and no grant for incomplete holds/activation decision, bounded partial-delivery recovery, site-local safe contingency, reconnect/reconcile, controlled failover and audited metadata"]
-exit_criteria = ["Two actual independently enrolled site endpoints; disconnect/reorder/delay/duplicate, controller/gateway crash, stale worker and failover exercises prove one effective exclusive owner.", "Original deadlines retained; partial activation, expiry and stale backup cannot resurrect authority, no hazardous new effect on disconnected site; independently reconcile/restore and preserve committed attempts, uncertain groups quarantined."]
+exit_criteria = ["Two actual independently enrolled site endpoints; disconnect/reorder/delay/duplicate, controller/gateway crash, stale worker and failover exercises prove one effective exclusive owner.", "Original deadlines retained; partial activation, expiry and stale backup cannot resurrect authority, no hazardous new effect on disconnected site; independently reconcile/restore and preserve committed attempts, uncertain groups quarantined.", "For profiles claiming replicated input availability, actual partition/lost replica and verified closure restore with no stale or unauthorized object admission."]
 real_prerequisites = "Actual separate site endpoints and declared HA/storage topology; simulation only diagnoses partition logic."
 
 [[stage]]
