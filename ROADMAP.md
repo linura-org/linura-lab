@@ -39,7 +39,7 @@ The stage ledger has detailed deliverables and exits. These coverage groups are 
 |---|---|
 | Domain protocol, typed manifests, identity, deterministic effects | L01–L04 |
 | Resource topology, fair allocation, limits, safe fencing, recovery | L02–L04, L10, L13, L16 |
-| Source-pinned artifact lifecycle, immutable caching, VMs | L05–L07 |
+| Source-pinned [artifact availability, retention and offline staging](docs/ARTIFACTS.md), immutable caching, VMs | L05–L07 (local), L16–L19 (qualified replication/operations) |
 | Independent verification, evidence, private custody, replay | L06–L07, L09, L14, L20 |
 | Local CLI, CI, remote operator UX and diagnostics | L08–L09, L20 |
 | Physical enrollment, electrical/device safety, independent recovery | L10–L13 |
