@@ -51,6 +51,25 @@ The stage ledger has detailed deliverables and exits. These coverage groups are 
 | Resource/CI efficiency, scalability, measurement and performance | L05, L08, L19 |
 | Governance, packaging, upgrades, DR, supply-chain and support closure | L00, L19–L20 |
 
+### Resource experiments within existing slices
+
+Follow the [experiment design](docs/RESOURCE-EXPERIMENTS.md) through the
+existing stage ledger. Keep consumer sizes and diagnostic weights in the
+consumer plan. No stage needs a new hardware purchase or a product release
+to begin design work.
+
+- **L01–L06** bind finite variants to plans, reserve independent recovery
+  capacity and observe the limits actually delivered to each target.
+- **L07 and L09** start with constrained automated guests and then interactive
+  trials at proposed minimum and typical capacity. Keep alternate fixtures
+  separate from pinned integration runs.
+- **L10–L14** prefer eligible low-cost maintained devices for physical
+  confirmation. Introduce measured single faults before authorized compound
+  faults, with independent recovery and reset.
+- **L15–L19** demonstrate portability with a separate consumer, exercise
+  contention and scale, and compare pressure, relief and soak results with
+  matched controls. Carry measured scope and gaps into L20.
+
 ## 4. Source and qualification governance
 
 The ledger stores plan dependencies, not mutable pass flags. Separate reviewed source-bound records track design acceptance, implementation qualification, each named readiness target and production authorization independently. L00 design acceptance requires independent review and explicit owner acceptance; successful structural checks are not that decision. Before coding, identify exact predecessor outputs and contracts; if missing, do not emulate their authority or evidence. Define milestone contract tests, negative/fault cases, resource limits and reviewed acceptance profile. When completed, create an exact-source evidence/review record that binds case and fixture identities and any blocked item; never claim results before execution or reuse from older source. The foundation remains proposed; no stage or readiness result is implied. An independent evidence-bearing status record can advance without rewriting plan schemas or historical outcomes. Architecture checker confirms ledger, invariant and readiness graph structure only; it cannot verify qualification receipts. Use the [engineering standard](docs/ENGINEERING.md) and [qualification gates](docs/QUALIFICATION.md); independently verify the actual deployment/proof.
