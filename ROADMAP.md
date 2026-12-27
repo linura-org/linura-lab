@@ -29,6 +29,8 @@ These are target versions, not existing releases or time estimates. Parallel wor
 
 The dependency-facing ledger permits L06 evidence work in parallel with L05 virtualization after interfaces, and independent physical fixture bring-up L10 after L04/L06 instead of waiting for complete interactive qualification. Physical risk, not speed, governs activation. Later distributed/portability work can use a generic fixture while a consumer's missing case implementation remains blocked. No duplicated work in product or general orchestration repos.
 
+For each existing Linura runner, use the [incremental migration plan](docs/BOUNDARIES.md#6-incremental-migration-of-linura-test-infrastructure) to identify reusable mechanisms, compare separate attempts and rehearse rollback before changing ownership. The existing consumer route remains available.
+
 ## 3. Covered capability areas
 
 The stage ledger has detailed deliverables and exits. These coverage groups are an explicit review checklist.
